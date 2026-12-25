@@ -1,0 +1,3 @@
+leitura_publica=produtos
+escrita_publica=pedidos
+campos.pedidos=nome:80,telefone:30,endereco:200,itens:1500,total:20

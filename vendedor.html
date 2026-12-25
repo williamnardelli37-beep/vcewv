@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vendedor</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><h2>Painel do vendedor</h2><a href="/" style="color:#fff">Ver loja</a></header>
+<main><form class="card" id="entrar"><p>Use o código de acesso (app Nodo, página Segurança). Só funciona no computador servidor.</p><input type="password" id="codigo" required><button>Entrar</button></form>
+<p id="aviso"></p>
+<div id="area" hidden><section class="card"><b id="resumo"></b><br><button type="button" id="som" class="s">Ativar som de venda nova</button></section><section><h3>Vendas</h3><div id="pedidos"></div></section><form class="card" id="novo"><h3>Novo produto</h3><input name="nome" placeholder="Nome" required><input name="preco" type="number" step="0.01" min="0.01" placeholder="Preço" required><input name="descricao" placeholder="Descrição"><input name="imagem" placeholder="Imagem (ex.: foto.jpg, colocada na pasta do site)"><button>Cadastrar</button></form>
+<section><h3>Produtos</h3><div id="lista"></div></section></div></main>
+<script src="comum.js"></script><script src="vendedor.js"></script></body></html>

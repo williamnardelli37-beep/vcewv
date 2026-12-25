@@ -1,0 +1,49 @@
+name: Publicar site (Nodo)
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    outputs:
+      ativo: ${{ steps.p.outputs.ativo }}
+    steps:
+      - name: Conferir se o GitHub Pages esta ativado
+        id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tipo=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null) || tipo=""
+          if [ "$tipo" = "workflow" ]; then
+            echo "ativo=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Site enviado, mas ainda nao publicado. Ative em https://github.com/$GITHUB_REPOSITORY/settings/pages (Source: GitHub Actions) e rode de novo."
+          fi
+  publicar:
+    needs: verificar
+    if: needs.verificar.outputs.ativo == 'sim'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Separar os arquivos do site
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/nodo.conf _site/nodo-dados _site/nodo.exe _site/nodo.regras _site/.gitignore _site/.vercelignore
+          find _site \( -name '*.loopkey' -o -name '*.env' -o -name '*.bat' \) -delete
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: pub
+        uses: actions/deploy-pages@v5

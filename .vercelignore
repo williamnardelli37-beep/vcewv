@@ -1,0 +1,13 @@
+# Nodo - NUNCA envie estes arquivos (contem a chave de administrador e os dados)
+nodo.conf
+nodo-dados/
+nodo
+nodo.exe
+*.loopkey
+*.env
+iniciar.sh
+parar.sh
+iniciar.bat
+parar.bat
+*.bak
+.DS_Store

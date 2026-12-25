@@ -1,0 +1,2 @@
+CLIENTE:  http://localhost:7070/
+VENDEDOR: http://localhost:7070/vendedor.html (somente no PC servidor)
